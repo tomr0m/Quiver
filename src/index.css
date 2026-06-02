@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+/* ---------- Quiver design tokens ---------- */
+@theme {
+  --font-sans: 'Heebo', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Archivo', 'Heebo', ui-sans-serif, sans-serif;
+
+  /* Premium ocean / ink palette */
+  --color-ink-50: #f4f6f8;
+  --color-ink-100: #e3e8ee;
+  --color-ink-200: #c6d0db;
+  --color-ink-300: #9aabbd;
+  --color-ink-400: #647e98;
+  --color-ink-500: #415971;
+  --color-ink-600: #2c4256;
+  --color-ink-700: #1d2f40;
+  --color-ink-800: #122231;
+  --color-ink-900: #0b1622;
+  --color-ink-950: #060d15;
+
+  --color-sand: #faf9f6;
+  --color-foam: #f1efe9;
+
+  --color-reef-400: #34d8c4;
+  --color-reef-500: #14b8a6;
+  --color-reef-600: #0d9488;
+}
+
+/* ---------- base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-sand text-ink-900 font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-reef-400/30;
+  }
+}
+
+/* ---------- utilities ---------- */
+@layer utilities {
+  .container-q {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  /* Range slider thumbs */
+  input[type='range'].q-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    pointer-events: none;
+  }
+  input[type='range'].q-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+    height: 18px;
+    width: 18px;
+    border-radius: 9999px;
+    background: #0b1622;
+    border: 3px solid #34d8c4;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  }
+  input[type='range'].q-range::-moz-range-thumb {
+    pointer-events: auto;
+    height: 16px;
+    width: 16px;
+    border-radius: 9999px;
+    background: #0b1622;
+    border: 3px solid #34d8c4;
+    cursor: pointer;
+  }
+}
